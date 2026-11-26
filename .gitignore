@@ -1,0 +1,22 @@
+# Home repo: toda pasta de primeiro nível é um repo clonado (ignorado),
+# exceto as pastas do próprio hub listadas abaixo.
+/*/
+!/.agents/
+!/.claude/
+!/.gemini/
+!/.github/
+!/.obsidian/
+!/.vscode/
+!/docs/
+!/notes/
+!/openspec/
+
+# Obsidian: estado local da interface
+.obsidian/workspace*.json
+.obsidian/cache
+.obsidian/plugins/*/data.json
+.trash/
+
+# Segredos do hub (ex.: tokens de CLIs usadas pelos agentes)
+.env
+.env.*

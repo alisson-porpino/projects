@@ -1,0 +1,17 @@
+{
+  // Copilot: lê AGENTS.md da raiz e, ao trabalhar num repo filho, o AGENTS.md dele.
+  "chat.useAgentsMdFile": true,
+  "chat.useNestedAgentsMdFiles": true,
+  // Instructions por repo (.github/instructions/*.instructions.md com applyTo).
+  "github.copilot.chat.codeGeneration.useInstructionFiles": true,
+  // Git: mostra cada repo filho como um repositório separado no painel SCM.
+  "git.autoRepositoryDetection": "subFolders",
+  "git.repositoryScanMaxDepth": 1,
+  // Busca/explorer leves: ignora builds dos repos filhos.
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/target": true,
+    "**/dist": true,
+    "**/.wxt": true
+  }
+}

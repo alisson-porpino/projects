@@ -1,0 +1,30 @@
+schema: spec-driven
+
+context: |
+  Language: pt-BR. Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+  Este é um home repo (hub): o código vive em repos clonados em subpastas (ver `repos.md`).
+  Capabilities SHALL ser criadas em `<repo>/<capability>` (ex.: `web-translator/pipeline-local`).
+  Changes SHALL ter nome `<repo>-<descricao>`. Caminhos de código nos artifacts são relativos à raiz do hub (ex.: `web-translator/desktop/...`).
+  Regras do repo afetado: `<repo>/AGENTS.md`; memória do hub: `docs/projects/<repo>/`.
+
+githubCopilot:
+  cloudAgent: false
+
+rules:
+  proposal:
+    - Declare o repo afetado e o que está fora de escopo.
+  design:
+    - Consulte `docs/projects/<repo>/pitfalls.md` e o `AGENTS.md` do repo; não contradiga nenhuma regra sem perguntar ao usuário.
+    - Sem camadas de compatibilidade reversa; atualize todos os consumidores internos.
+  tasks:
+    - Nenhuma task cria arquivos do hub (specs, notas, configs de agente) dentro do repo filho.
+    - "Última task: atualizar `docs/projects/<repo>/pitfalls.md` (bug sutil descoberto) e o mapa em `docs/projects/<repo>/README.md` (pastas mudaram), se aplicável."
+
+operations:
+  apply:
+    guidance:
+      - Rode apenas checks/testes focados no escopo alterado, em debug, de dentro do repo afetado.
+      - Commits vão para o repo filho; não faça push sem pedido.
+  archive:
+    guidance:
+      - Se uma capability nova foi criada, adicione o link em `docs/projects/<repo>/README.md`.
